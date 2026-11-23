@@ -394,3 +394,13 @@ export const WithSocialProvidersAndWithoutRememberMe: Story = {
         />
     )
 };
+
+export const WithPasskeys: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                enableWebAuthnConditionalUI: true
+            }}
+        />
+    )
+};

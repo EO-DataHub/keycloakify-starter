@@ -7,6 +7,7 @@ import type { PageProps } from "keycloakify/login/pages/PageProps";
 import { getKcClsx, type KcClsx } from "keycloakify/login/lib/kcClsx";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
+import { useScript } from "keycloakify/login/pages/Login.useScript";
 
 export default function Login(props: PageProps<Extract<KcContext, { pageId: "login.ftl" }>, I18n>) {
     const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
@@ -16,11 +17,18 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
         classes
     });
 
-    const { social, realm, url, usernameHidden, login, auth, registrationDisabled, messagesPerField } = kcContext;
+    const { social, realm, url, usernameHidden, login, auth, registrationDisabled, messagesPerField, enableWebAuthnConditionalUI, authenticators } =
+        kcContext;
 
     const { msg, msgStr } = i18n;
 
     const [isLoginButtonDisabled, setIsLoginButtonDisabled] = useState(false);
+
+    const webAuthnButtonId = "authenticateWebAuthnButton";
+
+    // Loads Keycloak's passkey scripts and wires them to the button. Does nothing unless
+    // passkeys are enabled in the realm's WebAuthn Passwordless Policy.
+    useScript({ webAuthnButtonId, kcContext, i18n });
 
     return (
         <Template
@@ -77,6 +85,29 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                                 </ul>
                             </div>
                         </>
+                    )}
+                    {enableWebAuthnConditionalUI && (
+                        <div id="eodh-passkey-login" className="eodh-passkey-login">
+                            {/* Keycloak's webauthnAuthenticate.js fills in and submits this form. */}
+                            <form id="webauth" action={url.loginAction} method="post">
+                                <input type="hidden" id="clientDataJSON" name="clientDataJSON" />
+                                <input type="hidden" id="authenticatorData" name="authenticatorData" />
+                                <input type="hidden" id="signature" name="signature" />
+                                <input type="hidden" id="credentialId" name="credentialId" />
+                                <input type="hidden" id="userHandle" name="userHandle" />
+                                <input type="hidden" id="error" name="error" />
+                            </form>
+                            {authenticators !== undefined && authenticators.authenticators.length !== 0 && (
+                                <form id="authn_select">
+                                    {authenticators.authenticators.map((authenticator, i) => (
+                                        <input key={i} type="hidden" name="authn_use_chk" readOnly value={authenticator.credentialId} />
+                                    ))}
+                                </form>
+                            )}
+                            <button id={webAuthnButtonId} type="button" className="eodh-passkey-button">
+                                {msg("passkey-doAuthenticate")}
+                            </button>
+                        </div>
                     )}
                 </>
             }

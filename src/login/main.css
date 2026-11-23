@@ -167,6 +167,36 @@ body.kcBodyClass .kcFormSocialAccountListButtonClass .kc-social-icon-text {
     color: inherit;
 }
 
+/* Passkey sign-in: an outlined button under the SSO providers */
+
+.eodh-passkey-login {
+    margin-top: 0.75rem;
+}
+
+body.kcBodyClass .eodh-passkey-button {
+    display: block;
+    width: 100%;
+    margin: 0;
+    background-color: transparent;
+    border: 1px solid var(--eodh-navy);
+    border-radius: var(--eodh-radius-md);
+    color: var(--eodh-navy);
+    padding: 0.6rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+body.kcBodyClass .eodh-passkey-button:hover,
+body.kcBodyClass .eodh-passkey-button:focus-visible {
+    background-color: var(--eodh-navy);
+    color: var(--eodh-button-text);
+}
+
 /* Forms and buttons on the other pages (register, logout, …) */
 
 body.kcBodyClass .kcInputClass {
