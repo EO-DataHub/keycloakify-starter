@@ -9,7 +9,8 @@ const { useI18n, ofTypeI18n } = i18nBuilder
         en: {
             loginIntroHeading: "Sign in to EO DataHub",
             loginIntroBody:
-                "Choose one of the options below to sign in with your existing account."
+                "Choose one of the options below to sign in with your existing account.",
+            passkeyNameLabel: "Passkey name"
         }
     })
     .build();
