@@ -1,4 +1,39 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>EO-DataHub/github-actions//renovate.json5"]
+  "extends": ["github>EO-DataHub/github-actions//renovate.json5"],
+  "packageRules": [
+    {
+      "description": "keycloakify and the account console UI packages are released together",
+      "matchPackageNames": ["keycloakify", "@keycloakify/**", "oidc-spa"],
+      "groupName": "keycloakify",
+      "automerge": false
+    },
+    {
+      "description": "@keycloakify/keycloak-ui-shared pins these exact versions; update them with it",
+      "matchPackageNames": ["@keycloak/keycloak-admin-client", "react-hook-form"],
+      "enabled": false
+    },
+    {
+      "description": "Majors wait until the account console UI packages allow them",
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom",
+        "i18next",
+        "react-i18next",
+        "i18next-fetch-backend",
+        "react-router-dom",
+        "@patternfly/**"
+      ],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Vite majors wait until Storybook and @vitejs/plugin-react are updated to allow them",
+      "matchPackageNames": ["vite"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
 }
