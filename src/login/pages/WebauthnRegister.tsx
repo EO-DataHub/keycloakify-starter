@@ -72,6 +72,12 @@ export default function WebauthnRegister(props: PageProps<Extract<KcContext, { p
                             defaultValue={defaultPasskeyName}
                             maxLength={64}
                             autoComplete="off"
+                            onKeyDown={event => {
+                                // A held Enter repeats; start registration only once.
+                                if (event.key === "Enter" && event.repeat) {
+                                    event.preventDefault();
+                                }
+                            }}
                         />
                     </div>
                 </div>
@@ -157,7 +163,9 @@ function getDefaultPasskeyName(): string {
         if (uaData?.platform && uaData.platform !== "Unknown") {
             return uaData.platform === "Chrome OS" ? "ChromeOS" : uaData.platform;
         }
-        if (/iPhone|iPad|iPod/.test(userAgent)) return "iOS";
+        // iPad Safari can send a desktop Mac user agent; a touch screen gives it away.
+        if (/iPad/.test(userAgent) || (/Macintosh/.test(userAgent) && navigator.maxTouchPoints > 1)) return "iPadOS";
+        if (/iPhone|iPod/.test(userAgent)) return "iOS";
         if (/Android/.test(userAgent)) return "Android";
         if (/Windows/.test(userAgent)) return "Windows";
         if (/Mac OS X|Macintosh/.test(userAgent)) return "macOS";
