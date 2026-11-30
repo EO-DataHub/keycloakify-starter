@@ -19,7 +19,7 @@
     "keywords": [],
     "dependencies": {
         "@keycloakify/keycloak-account-ui": "~260700.0.4",
-        "keycloakify": "^11.15.14",
+        "keycloakify": "^11.16.4",
         "react": "^18.2.0",
         "react-dom": "^18.2.0",
         "@keycloakify/keycloak-ui-shared": "~260700.0.3",
