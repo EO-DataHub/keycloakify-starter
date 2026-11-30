@@ -10,7 +10,14 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             loginIntroHeading: "Sign in to EO DataHub",
             loginIntroBody:
                 "Choose one of the options below to sign in with your existing account.",
-            passkeyNameLabel: "Passkey name"
+            passkeyNameLabel: "Passkey name",
+            setupPromptTitle: "Add a passkey",
+            setupPromptBody:
+                "A passkey lets you sign in to EO DataHub with your fingerprint, face or device PIN.",
+            setupPromptDeadline: "You need to add a passkey by {0}.",
+            setupPromptAdd: "Add a passkey",
+            setupPromptNotNow: "Not now",
+            setupPromptDecline: "Don't ask again"
         }
     })
     .build();
