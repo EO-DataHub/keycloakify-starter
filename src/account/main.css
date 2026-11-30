@@ -316,6 +316,97 @@
     border-radius: var(--eodh-radius-sm);
 }
 
+/* Signing in: passkey rows. Icon on the left, name and details stacked
+   beside it, Delete on the right (below the details on narrow screens). */
+
+.pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+    .pf-v5-c-data-list__item-row:has([data-testrole="icon"]) {
+    padding-block: 1rem;
+}
+
+.pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+    .pf-v5-c-data-list__item-content:has(> [data-testrole="icon"]) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.25rem 1rem;
+}
+
+/* PatternFly gives the cells after the first order: 1 on small screens */
+.pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+    .pf-v5-c-data-list__item-content:has(> [data-testrole="icon"])
+    > * {
+    grid-column: 2;
+    order: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+    .pf-v5-c-data-list__item-content:has(> [data-testrole="icon"])
+    > [data-testrole="icon"] {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+}
+
+.pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+    .pf-v5-c-data-list__item-content:has(> [data-testrole="icon"])
+    > .pf-v5-c-data-list__item-action {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    align-items: center;
+}
+
+.pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+    [data-testrole="icon"]
+    .pf-v5-c-icon {
+    width: auto;
+    height: auto;
+}
+
+.pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+    [data-testrole="icon"]
+    img {
+    display: block;
+}
+
+.pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+    [data-testrole="label"] {
+    font-weight: 500;
+}
+
+.pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+    :is([data-testrole="created-at"], [data-testrole="warning-message"]) {
+    color: var(--eodh-steel);
+    font-size: 0.875rem;
+}
+
+.pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+    [data-testrole="created-at"]
+    strong,
+.pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+    [data-testrole="warning-message"]
+    .pf-v5-c-description-list__term {
+    color: var(--eodh-label);
+    font-weight: 500;
+}
+
+.pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+    [data-testrole="warning-message"]
+    .pf-v5-l-split {
+    align-items: center;
+    margin-bottom: 0 !important; /* beats the pf-v5-u-mb-lg utility */
+}
+
+.pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+    [data-testrole="warning-message"]
+    .pf-v5-c-description-list {
+    --pf-v5-c-description-list__term--FontSize: inherit;
+    --pf-v5-c-description-list--m-horizontal__term--width: fit-content(50%);
+    font-size: inherit;
+}
+
 /* Navy footer band matching the login pages */
 
 #eodh-account-footer {
@@ -382,5 +473,15 @@
 
     .eodh-card {
         padding: 1.25rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .pf-v5-c-data-list.pf-v5-c-data-list[aria-label="credential list"]
+        .pf-v5-c-data-list__item-content:has(> [data-testrole="icon"])
+        > .pf-v5-c-data-list__item-action {
+        grid-column: 2;
+        grid-row: auto;
+        margin-top: 0.5rem;
     }
 }
