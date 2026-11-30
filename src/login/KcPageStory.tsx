@@ -11,7 +11,13 @@ const kcContextExtension: KcContextExtension = {
         ...kcEnvDefaults
     }
 };
-const kcContextExtensionPerPage: KcContextExtensionPerPage = {};
+const kcContextExtensionPerPage: KcContextExtensionPerPage = {
+    "eodh-setup-prompt.ftl": {
+        skipMode: "always",
+        notNowAllowed: true,
+        declineAllowed: true
+    }
+};
 
 export const { getKcContextMock } = createGetKcContextMock({
     kcContextExtension,

@@ -9,6 +9,7 @@ const UserProfileFormFields = lazy(
 );
 const Login = lazy(() => import("./pages/Login"));
 const WebauthnRegister = lazy(() => import("./pages/WebauthnRegister"));
+const SetupPrompt = lazy(() => import("./pages/SetupPrompt"));
 
 import "./main.css";
 
@@ -36,6 +37,16 @@ export default function KcPage(props: { kcContext: KcContext }) {
                     case "webauthn-register.ftl":
                         return (
                             <WebauthnRegister
+                                kcContext={kcContext}
+                                i18n={i18n}
+                                classes={classes}
+                                Template={Template}
+                                doUseDefaultCss={true}
+                            />
+                        );
+                    case "eodh-setup-prompt.ftl":
+                        return (
+                            <SetupPrompt
                                 kcContext={kcContext}
                                 i18n={i18n}
                                 classes={classes}
