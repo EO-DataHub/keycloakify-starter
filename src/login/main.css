@@ -76,6 +76,11 @@ body.kcBodyClass #kc-page-title {
     font-weight: 700;
 }
 
+/* Key icon before the passkey registration title */
+body.kcBodyClass #kc-page-title .pficon-key {
+    margin-right: 0.5rem;
+}
+
 /* Intro block above the SSO options */
 #eodh-login-intro {
     margin-bottom: 1.5em;
