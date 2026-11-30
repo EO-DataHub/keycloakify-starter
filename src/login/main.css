@@ -76,6 +76,11 @@ body.kcBodyClass #kc-page-title {
     font-weight: 700;
 }
 
+/* Key icon before the passkey registration title */
+body.kcBodyClass #kc-page-title .pficon-key {
+    margin-right: 0.5rem;
+}
+
 /* Intro block above the SSO options */
 #eodh-login-intro {
     margin-bottom: 1.5em;
@@ -167,6 +172,45 @@ body.kcBodyClass .kcFormSocialAccountListButtonClass .kc-social-icon-text {
     color: inherit;
 }
 
+/* Passkey sign-in: an outlined button under the SSO providers */
+
+.eodh-passkey-login {
+    margin-top: 0.75rem;
+}
+
+body.kcBodyClass .eodh-passkey-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    margin: 0;
+    background-color: transparent;
+    border: 1px solid var(--eodh-navy);
+    border-radius: var(--eodh-radius-md);
+    color: var(--eodh-navy);
+    padding: 0.6rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+body.kcBodyClass .eodh-passkey-button .eodh-passkey-icon {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+body.kcBodyClass .eodh-passkey-button:hover,
+body.kcBodyClass .eodh-passkey-button:focus-visible {
+    background-color: var(--eodh-navy);
+    color: var(--eodh-button-text);
+}
+
 /* Forms and buttons on the other pages (register, logout, …) */
 
 body.kcBodyClass .kcInputClass {
@@ -246,6 +290,32 @@ body.kcBodyClass .kcFormPasswordVisibilityButtonClass::after {
 
 body.kcBodyClass .kcAlertClass {
     border-radius: var(--eodh-radius-sm);
+}
+
+/* Passkey pages */
+
+body.kcBodyClass [data-kc-page-id="webauthn-register.ftl"] #kc-form-options label {
+    color: var(--eodh-label);
+    font-size: 0.875rem;
+}
+
+body.kcBodyClass [data-kc-page-id="webauthn-error.ftl"] .kcAlertClass {
+    margin-bottom: 1.5rem;
+}
+
+/* Delete confirmation (passkeys and other credentials) */
+body.kcBodyClass [data-kc-page-id="delete-credential.ftl"] #kc-delete-text {
+    margin-bottom: 1.5rem;
+    color: var(--eodh-label);
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+body.kcBodyClass [data-kc-page-id="delete-credential.ftl"] .form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
 }
 
 /* Info strip at the card bottom (e.g. the registration link);

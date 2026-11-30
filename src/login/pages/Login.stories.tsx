@@ -394,3 +394,21 @@ export const WithSocialProvidersAndWithoutRememberMe: Story = {
         />
     )
 };
+
+export const WithPasskeys: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                enableWebAuthnConditionalUI: true,
+                social: {
+                    displayInfo: true,
+                    providers: [
+                        { loginUrl: "github", alias: "github", providerId: "github", displayName: "GitHub", iconClasses: "fa fa-github" },
+                        { loginUrl: "google", alias: "google", providerId: "google", displayName: "Google", iconClasses: "fa fa-google" },
+                        { loginUrl: "microsoft", alias: "microsoft", providerId: "oidc", displayName: "Microsoft", iconClasses: "fa fa-windows" }
+                    ]
+                }
+            }}
+        />
+    )
+};

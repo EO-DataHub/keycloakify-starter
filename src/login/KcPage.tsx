@@ -8,6 +8,7 @@ const UserProfileFormFields = lazy(
     () => import("keycloakify/login/UserProfileFormFields")
 );
 const Login = lazy(() => import("./pages/Login"));
+const WebauthnRegister = lazy(() => import("./pages/WebauthnRegister"));
 
 import "./main.css";
 
@@ -25,6 +26,16 @@ export default function KcPage(props: { kcContext: KcContext }) {
                     case "login.ftl":
                         return (
                             <Login
+                                kcContext={kcContext}
+                                i18n={i18n}
+                                classes={classes}
+                                Template={Template}
+                                doUseDefaultCss={true}
+                            />
+                        );
+                    case "webauthn-register.ftl":
+                        return (
+                            <WebauthnRegister
                                 kcContext={kcContext}
                                 i18n={i18n}
                                 classes={classes}
