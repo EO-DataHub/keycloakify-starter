@@ -292,6 +292,32 @@ body.kcBodyClass .kcAlertClass {
     border-radius: var(--eodh-radius-sm);
 }
 
+/* Passkey pages */
+
+body.kcBodyClass [data-kc-page-id="webauthn-register.ftl"] #kc-form-options label {
+    color: var(--eodh-label);
+    font-size: 0.875rem;
+}
+
+body.kcBodyClass [data-kc-page-id="webauthn-error.ftl"] .kcAlertClass {
+    margin-bottom: 1.5rem;
+}
+
+/* Delete confirmation (passkeys and other credentials) */
+body.kcBodyClass [data-kc-page-id="delete-credential.ftl"] #kc-delete-text {
+    margin-bottom: 1.5rem;
+    color: var(--eodh-label);
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+body.kcBodyClass [data-kc-page-id="delete-credential.ftl"] .form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
 /* Info strip at the card bottom (e.g. the registration link);
    negative margins mirror the card padding */
 body.kcBodyClass #kc-info {
