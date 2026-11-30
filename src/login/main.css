@@ -179,7 +179,10 @@ body.kcBodyClass .kcFormSocialAccountListButtonClass .kc-social-icon-text {
 }
 
 body.kcBodyClass .eodh-passkey-button {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
     width: 100%;
     margin: 0;
     background-color: transparent;
@@ -194,6 +197,12 @@ body.kcBodyClass .eodh-passkey-button {
     transition:
         background-color 0.2s ease,
         color 0.2s ease;
+}
+
+body.kcBodyClass .eodh-passkey-button .eodh-passkey-icon {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
 }
 
 body.kcBodyClass .eodh-passkey-button:hover,
